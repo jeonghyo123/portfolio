@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeonghyo Chae | Previs Portfolio</title>
+<meta name="description" content="Previs portfolio of Jeonghyo Chae: Previs showreel and Unreal Engine Virtual Production Control System.">
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111a2c;
+    --line: #22304a;
+    --text: #e6ebf3;
+    --muted: #9aa7bd;
+    --accent: #2ec4f1;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .role { color: var(--accent); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: 44px; line-height: 1.15; margin: 0 0 10px; font-weight: 600; }
+  .applicant { color: var(--muted); margin: 0 0 24px; }
+  .intro { max-width: 680px; margin: 0; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 20px; font-weight: 600; }
+  h3 { font-size: 18px; margin: 28px 0 8px; color: var(--accent); font-weight: 600; }
+  p { margin: 0 0 14px; }
+  .video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .meta { color: var(--muted); font-size: 15px; }
+  figure { margin: 0 0 28px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .card h4 { margin: 0 0 8px; font-size: 15px; color: var(--accent); font-weight: 600; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--muted); }
+  .card li { margin-bottom: 4px; }
+  footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    header { padding: 48px 0 32px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 22px; }
+    section { padding: 36px 0; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="role">Previs Artist</p>
+    <h1>Jeonghyo Chae</h1>
+    <p class="applicant">Applicant, MA AI for the Creative Industries, Manchester Metropolitan University</p>
+    <p class="intro">Previsualisation (Previs) artist with over six years of experience in films and television series, exploring how AI and real-time technology can support creative decision-making in production.</p>
+  </header>
+
+  <section>
+    <h2>1. Previs Showreel</h2>
+    <div class="video">
+      <!-- Replace PREVIS_VIDEO_ID with the ID of the showreel on YouTube (the part after "watch?v=") -->
+      <iframe src="https://www.youtube-nocookie.com/embed/g8BECaIxW8s?rel=0" title="Previs Showreel" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <p>A selection of Previs work for films and television series. All Previs shots featured were created by me while working at Studio Vird and Dexter Studios. My responsibilities included shot planning, scene layout, 3D modelling, animation, and camera placement and movement.</p>
+    <p class="meta">Running time 2:30 &middot; Software: Autodesk Maya</p>
+  </section>
+
+  <section>
+    <h2>2. Virtual Production Control System</h2>
+    <p class="meta">Personal project &middot; 2026</p>
+    <p>Repeated camera and environment revisions in my Previs work were time-consuming, so I developed a system for adjusting and comparing key production parameters in real time. A single UI controls camera settings such as focal length, focus and camera shake, environment presets such as time of day, rain, wetness and fog, and sequence playback.</p>
+    <p>To show the full camera frame in the UI without extra rendering, I resized the existing viewport in C++ while preserving the camera's aspect ratio. I then extended the system to a web-based interface for external devices and to an nDisplay / ICVFX setup in which the wall's perspective follows the camera.</p>
+    <p class="meta">Software: Unreal Engine 5 (Blueprints, UMG, Cine Camera, Sequencer, C++)</p>
+
+    <h3>Demonstration</h3>
+    <div class="video">
+      <!-- Replace UNREAL_VIDEO_ID with the ID of the demo video on YouTube -->
+      <iframe src="https://www.youtube-nocookie.com/embed/odBF68lxyb4?rel=0" title="Virtual Production Control System demonstration" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <p class="meta">Running time 3:20</p>
+
+    <h3>Project Documentation</h3>
+    <p class="meta">Selected pages from the project document. Select an image to view it at full size.</p>
+    <figure><a href="images/01-overview.jpg"><img src="images/01-overview.jpg" alt="Project overview and motivation" loading="lazy"></a><figcaption>Project overview: the control UI and the motivation from Previs revisions.</figcaption></figure>
+    <figure><a href="images/02-architecture.jpg"><img src="images/02-architecture.jpg" alt="System architecture diagram" loading="lazy"></a><figcaption>System architecture: UI inputs are routed to Blueprint managers that control the scene.</figcaption></figure>
+    <figure><a href="images/03-camera-focus.jpg"><img src="images/03-camera-focus.jpg" alt="Blueprint for camera focus target" loading="lazy"></a><figcaption>Camera control in Blueprint: switching between manual focus and character tracking.</figcaption></figure>
+    <figure><a href="images/04-environment-presets.jpg"><img src="images/04-environment-presets.jpg" alt="Blueprint for environment presets" loading="lazy"></a><figcaption>Environment control in Blueprint: one preset button updates lighting, fog, wetness and neon.</figcaption></figure>
+    <figure><a href="images/05-viewport-solution.jpg"><img src="images/05-viewport-solution.jpg" alt="Viewport troubleshooting solution" loading="lazy"></a><figcaption>Troubleshooting: resizing the existing viewport in C++ instead of a separate Scene Capture.</figcaption></figure>
+    <figure><a href="images/06-web-control.jpg"><img src="images/06-web-control.jpg" alt="Web control architecture diagram" loading="lazy"></a><figcaption>Web control architecture: controlling the existing Unreal Engine systems from a tablet over LAN.</figcaption></figure>
+    <figure><a href="images/07-ndisplay-icvfx.jpg"><img src="images/07-ndisplay-icvfx.jpg" alt="nDisplay inner frustum setup" loading="lazy"></a><figcaption>nDisplay / ICVFX: the wall's inner frustum updates as the virtual camera moves.</figcaption></figure>
+
+    <div class="grid">
+      <div class="card">
+        <h4>Personal contributions</h4>
+        <ul>
+          <li>Designed and built the in-engine UI and Blueprint controls</li>
+          <li>Modified the asset's presets and lighting Blueprints</li>
+          <li>Designed the web control architecture and linked it to existing Unreal Engine controls</li>
+          <li>Configured the nDisplay / ICVFX setup</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Credits and AI assistance</h4>
+        <ul>
+          <li>Environment and vehicle assets: Desert Gas Station by Joakim Stigsson (Fab)</li>
+          <li>Characters created using MetaHuman</li>
+          <li>C++ viewport resizing: AI-assisted code review and implementation</li>
+          <li>Web control UI: AI-assisted design and implementation using MCP</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How I Would Like to Develop My Practice</h2>
+    <p>In Previs, I have seen how much time is spent on repeated revisions rather than on exploring creative options. Through this course, I want to develop my practice from creating scenes to designing tools and workflows that support creative decisions.</p>
+    <p>In Creative Coding, I hope to strengthen my programming skills beyond Blueprint, and in Interaction Design, explore how artists can guide and adjust AI outputs. I am also interested in applying my Previs experience to AI-generated video, focusing on how camera angles and shot connections shape a sequence.</p>
+    <p>For my Independent Project, I aim to build a prototype that combines AI with real-time production, linking cameras, layouts and subject movement so that Previs can adapt quickly to changes in creative intent. I hope this will help artists spend less time on revisions and more time exploring staging.</p>
+  </section>
+
+  <footer>
+    <p>All footage is presented for portfolio purposes only. All rights remain with their respective copyright holders.</p>
+    <p>&copy; 2026 Jeonghyo Chae</p>
+  </footer>
+
+</div>
+</body>
+</html>
