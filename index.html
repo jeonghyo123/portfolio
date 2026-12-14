@@ -56,6 +56,12 @@
   .card li { margin-bottom: 4px; }
   footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
   a { color: var(--accent); }
+  .lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 56px 24px 24px; background: rgba(3, 6, 12, .92); }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); }
+  .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: var(--text); font-size: 30px; line-height: 44px; cursor: pointer; }
+  .lightbox-close:hover, .lightbox-close:focus-visible { background: rgba(255,255,255,.18); outline: none; }
+  body.no-scroll { overflow: hidden; }
   @media (max-width: 640px) {
     body { font-size: 16px; }
     header { padding: 48px 0 32px; }
@@ -82,7 +88,7 @@
       <!-- Replace PREVIS_VIDEO_ID with the ID of the showreel on YouTube (the part after "watch?v=") -->
       <iframe src="https://www.youtube-nocookie.com/embed/g8BECaIxW8s?rel=0" title="Previs Showreel" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
     </div>
-    <p>A selection of Previs work for films and television series. All Previs shots featured were created by me while working at Studio Vird and Dexter Studios. My responsibilities included shot planning, scene layout, 3D modelling, animation, and camera placement and movement.</p>
+    <p>A selection of Previs and technical visualisation (Techvis) work for films and television series. All Previs and Techvis shots featured were created by me while working at Studio Vird and Dexter Studios. My responsibilities included shot planning, scene layout, 3D modelling, animation, and camera placement and movement.</p>
     <p class="meta">Running time 2:30 &middot; Software: Autodesk Maya</p>
   </section>
 
@@ -101,7 +107,7 @@
     <p class="meta">Running time 3:20</p>
 
     <h3>Project Documentation</h3>
-    <p class="meta">Selected pages from the project document. Select an image to view it at full size.</p>
+    <p class="meta">Selected pages from the original project documentation highlighting the system design, technical implementation and key development decisions.<br>Select an image to view it at full size.</p>
     <figure><a href="images/01-overview.jpg"><img src="images/01-overview.jpg" alt="Project overview and motivation" loading="lazy"></a><figcaption>Project overview: the control UI and the motivation from Previs revisions.</figcaption></figure>
     <figure><a href="images/02-architecture.jpg"><img src="images/02-architecture.jpg" alt="System architecture diagram" loading="lazy"></a><figcaption>System architecture: UI inputs are routed to Blueprint managers that control the scene.</figcaption></figure>
     <figure><a href="images/03-camera-focus.jpg"><img src="images/03-camera-focus.jpg" alt="Blueprint for camera focus target" loading="lazy"></a><figcaption>Camera control in Blueprint: switching between manual focus and character tracking.</figcaption></figure>
@@ -134,9 +140,9 @@
 
   <section>
     <h2>How I Would Like to Develop My Practice</h2>
-    <p>In Previs, I have seen how much time is spent on repeated revisions rather than on exploring creative options. Through this course, I want to develop my practice from creating scenes to designing tools and workflows that support creative decisions.</p>
-    <p>In Creative Coding, I hope to strengthen my programming skills beyond Blueprint, and in Interaction Design, explore how artists can guide and adjust AI outputs. I am also interested in applying my Previs experience to AI-generated video, focusing on how camera angles and shot connections shape a sequence.</p>
-    <p>For my Independent Project, I aim to build a prototype that combines AI with real-time production, linking cameras, layouts and subject movement so that Previs can adapt quickly to changes in creative intent. I hope this will help artists spend less time on revisions and more time exploring staging.</p>
+    <p>In Previs, I have seen how much time is spent on repeated revisions rather than on exploring creative options. Through this course, I want to expand my creative practice beyond scene creation to include the design of tools and workflows that support creative decisions.</p>
+    <p>Through Creative Coding, I hope to develop my programming skills beyond visual scripting, and through Interaction Design, to explore how artists can interact with AI systems and adjust their outputs. I also want to experiment with generative AI as a filmmaking medium, applying my experience in camera language, staging and visual storytelling to better understand its creative possibilities and limitations.</p>
+    <p>For my Independent Project, I aim to develop a prototype workflow combining AI and real-time production, linking cameras, layouts and subject movements so that related elements can adapt to changes in creative intent. I want to test whether such tools can reduce repetitive revisions and help artists compare staging options while retaining creative control.</p>
   </section>
 
   <footer>
@@ -145,5 +151,40 @@
   </footer>
 
 </div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size image">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+<script>
+(function () {
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lightbox-img');
+  var closeBtn = document.getElementById('lightbox-close');
+  var lastLink = null;
+  function open(link) {
+    var thumb = link.querySelector('img');
+    img.src = link.getAttribute('href');
+    img.alt = thumb ? thumb.alt : '';
+    box.classList.add('open');
+    document.body.classList.add('no-scroll');
+    lastLink = link;
+    closeBtn.focus();
+  }
+  function close() {
+    box.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    img.src = '';
+    if (lastLink) lastLink.focus();
+  }
+  document.querySelectorAll('figure a').forEach(function (link) {
+    link.addEventListener('click', function (e) { e.preventDefault(); open(link); });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box.classList.contains('open')) close();
+  });
+})();
+</script>
 </body>
 </html>
